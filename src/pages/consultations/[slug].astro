@@ -1,0 +1,69 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContentBlocks from "../../components/ContentBlocks.astro";
+import { pagesContent } from "../../data/pagesContent";
+import { offerings } from "../../data/offerings";
+
+export function getStaticPaths() {
+  return offerings.map((o) => ({
+    params: { slug: o.slug },
+    props: { offering: o },
+  }));
+}
+
+const { slug } = Astro.params;
+const { offering } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const pageData = pagesContent[`/consultations/${slug}/`];
+const isTrance = slug === "trance-session-with-dr-peebles-private-and-group";
+---
+
+<Layout
+  title={`${pageData.title} — Kimberly Dumaine`}
+  description={offering.copy}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${base}consultations/`}>Consultations</a>
+        <span aria-hidden="true">/</span>
+        <span>{pageData.title}</span>
+      </nav>
+      <span class="section-kicker center">Consultation</span>
+      <h1>{pageData.title}</h1>
+      <p>{offering.copy}</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose">
+          <ContentBlocks blocks={pageData.blocks} />
+        </div>
+
+        {isTrance && (
+          <div class="inline-links-row">
+            <a href={`${base}spirit-communication/`} class="btn btn-ghost">Spirit Communication</a>
+            <a href={`${base}spirit-communication/trance-channeling-sessions/`} class="btn btn-ghost">Trance Channeling Sessions Details</a>
+          </div>
+        )}
+
+        <div class="page-cta">
+          <a href={`${base}request-a-session/`} class="btn btn-glow">Request a Session</a>
+        </div>
+
+        <nav class="sibling-nav" aria-label="Other Consultations">
+          <span class="section-kicker center">Explore Other Consultations</span>
+          <div class="sibling-links">
+            {offerings.filter((o) => o.slug !== slug).map((o) => (
+              <a href={`${base}consultations/${o.slug}/`} class="sibling-pill">{o.title}</a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+</Layout>

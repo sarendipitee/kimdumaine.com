@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import ContentBlocks from "../components/ContentBlocks.astro";
+import { pagesContent } from "../data/pagesContent";
+import { getSiteImage } from "../utils/images";
+
+const base = import.meta.env.BASE_URL;
+const pageData = pagesContent["/join-us/"];
+---
+
+<Layout
+  title="Weekly Message Subscription — The Spiritual Path with Dr. Peebles — Kimberly Dumaine"
+  description="Subscribe to The Spiritual Path with Dr. Peebles for weekly 15–20 minute channeled audio messages of inspiration, insight, and spiritual guidance."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-kicker center">Weekly Channeled Audio</span>
+      <h1>The Spiritual Path with <em>Dr. Peebles</em></h1>
+      <p>Start every week with an encouraging, informative 15–20 minute audio message from Dr. Peebles.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose">
+          <figure class="prose-banner-figure">
+            <Image
+              src={getSiteImage("images/spiritual-path.jpg")}
+              alt="The Spiritual Path with Dr. Peebles"
+              widths={[440, 870]}
+              sizes="(max-width: 720px) 92vw, 720px"
+              format="webp"
+              quality={78}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <ContentBlocks blocks={pageData.blocks} />
+        </div>
+
+        <div class="subscription-samples">
+          <h2 class="section-subtitle">Listen to Free Excerpts</h2>
+          <div class="samples-grid">
+            <div class="message-card">
+              <div class="message-card-head">
+                <h3>Introduction to The Spiritual Path</h3>
+              </div>
+              <div class="message-audio-row">
+                <audio controls preload="none" src="https://kimdumaine.com/wp-content/uploads/2017/02/IntroToTheSpiritualPath.mp3"></audio>
+              </div>
+            </div>
+            <div class="message-card">
+              <div class="message-card-head">
+                <h3>Expanded Awareness (Excerpt)</h3>
+              </div>
+              <div class="message-audio-row">
+                <audio controls preload="none" src="https://kimdumaine.com/wp-content/uploads/2017/02/DrPeeblesExpandedAwareness_excerpt_170501.mp3"></audio>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subscribe-box">
+          <span class="section-kicker center">Monthly Membership</span>
+          <h2>Join The Spiritual Path</h2>
+          <p class="subscribe-price">$29.95 <span>/ month</span></p>
+          <p class="subscribe-note">
+            Recurring monthly subscription billed via PayPal. Cancel anytime.
+          </p>
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+            <input type="hidden" name="cmd" value="_xclick-subscriptions" />
+            <input type="hidden" name="business" value="kim@kimdumaine.com" />
+            <input type="hidden" name="item_name" value="The Spiritual Path" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="a3" value="29.95" />
+            <input type="hidden" name="p3" value="1" />
+            <input type="hidden" name="t3" value="M" />
+            <input type="hidden" name="src" value="1" />
+            <button type="submit" class="btn btn-glow">Subscribe with PayPal</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

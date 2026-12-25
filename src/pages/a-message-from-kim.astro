@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContentBlocks from "../components/ContentBlocks.astro";
+import { pagesContent } from "../data/pagesContent";
+
+const base = import.meta.env.BASE_URL;
+const pageData = pagesContent["/a-message-from-kim/"];
+---
+
+<Layout
+  title="A Message From Kim — Kimberly Dumaine"
+  description="A personal welcome and invitation from Kimberly Dumaine to embark on an adventure of self-discovery and spiritual awareness."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${base}about-kim/`}>About Kim</a>
+        <span aria-hidden="true">/</span>
+        <span>A Message From Kim</span>
+      </nav>
+      <span class="section-kicker center">Personal Welcome</span>
+      <h1>A Message <em>From Kim</em></h1>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose">
+          <ContentBlocks blocks={pageData.blocks} />
+        </div>
+
+        <div class="page-cta">
+          <a href={`${base}request-a-session/`} class="btn btn-glow">Request a Session</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

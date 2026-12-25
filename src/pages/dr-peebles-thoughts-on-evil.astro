@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContentBlocks from "../components/ContentBlocks.astro";
+import { pagesContent } from "../data/pagesContent";
+
+const base = import.meta.env.BASE_URL;
+const pageData = pagesContent["/dr-peebles-thoughts-on-evil/"];
+---
+
+<Layout
+  title="Dr. Peebles’ Thoughts on Evil — Kimberly Dumaine"
+  description="Dr. James Martin Peebles’ channeled perspective on darkness, free will, contrast, and the enduring light within every soul."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${base}spirit-communication/`}>Spirit Communication</a>
+        <span aria-hidden="true">/</span>
+        <span>{pageData.title}</span>
+      </nav>
+      <span class="section-kicker center">Channeled Essay</span>
+      <h1>Dr. Peebles’ <em>Thoughts on Evil</em></h1>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose">
+          <ContentBlocks blocks={pageData.blocks} />
+        </div>
+
+        <div class="page-cta">
+          <a href={`${base}dr-peebles-messages-free/`} class="btn btn-glow">Listen to Free Messages from Dr. Peebles</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

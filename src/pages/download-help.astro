@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContentBlocks from "../components/ContentBlocks.astro";
+import { pagesContent } from "../data/pagesContent";
+
+const base = import.meta.env.BASE_URL;
+const pageData = pagesContent["/download-help/"];
+---
+
+<Layout
+  title="Download Help — Kimberly Dumaine"
+  description="Instructions for downloading and saving Dr. Peebles MP3 audio recordings purchased from Kimberly Dumaine."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-kicker center">Audio Support</span>
+      <h1>Download <em>Help</em></h1>
+      <p>How to download and save your MP3 audio recordings.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose">
+          <ContentBlocks blocks={pageData.blocks} />
+        </div>
+
+        <div class="page-cta">
+          <a href={`${base}recordings/`} class="btn btn-ghost">Back to Audio Recordings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

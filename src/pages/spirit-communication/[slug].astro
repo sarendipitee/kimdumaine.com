@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import ContentBlocks from "../../components/ContentBlocks.astro";
+import { pagesContent } from "../../data/pagesContent";
+import { getSiteImage } from "../../utils/images";
+
+const spiritPages = [
+  {
+    slug: "about-dr-peebles",
+    subtitle: "Dr. James Martin Peebles (1822 – 1922) — holistic physician, author, and 19th-century leader of Spiritualism.",
+    image: "images/dr-peebles.jpg",
+    imageAlt: "Dr. James Martin Peebles (1822 – 1922)",
+  },
+  {
+    slug: "channeling-dr-peebles",
+    subtitle: "A personal perspective on the cooperative venture of trance channeling between Kim and Dr. Peebles.",
+  },
+  {
+    slug: "philosophy-of-living",
+    subtitle: "Living in Right Action — Dr. Peebles’ timeless perspective on joy, responsibility, and spiritual growth.",
+  },
+  {
+    slug: "trance-channeling-sessions",
+    subtitle: "What to expect during private and group trance channeling sessions with Dr. Peebles.",
+  },
+];
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "about-dr-peebles" } },
+    { params: { slug: "channeling-dr-peebles" } },
+    { params: { slug: "philosophy-of-living" } },
+    { params: { slug: "trance-channeling-sessions" } },
+  ];
+}
+
+const { slug } = Astro.params;
+const base = import.meta.env.BASE_URL;
+const meta = spiritPages.find((p) => p.slug === slug)!;
+const pageData = pagesContent[`/spirit-communication/${slug}/`];
+---
+
+<Layout
+  title={`${pageData.title} — Kimberly Dumaine`}
+  description={meta.subtitle}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${base}spirit-communication/`}>Spirit Communication</a>
+        <span aria-hidden="true">/</span>
+        <span>{pageData.title}</span>
+      </nav>
+      <span class="section-kicker center">Spirit Communication</span>
+      <h1>{pageData.title}</h1>
+      <p>{meta.subtitle}</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose">
+          {meta.image && (
+            <figure class="prose-float-figure">
+              <Image src={getSiteImage(meta.image)} alt={meta.imageAlt} format="webp" quality={78} loading="lazy" decoding="async" />
+              <figcaption>Dr. James Martin Peebles (1822 – 1922)</figcaption>
+            </figure>
+          )}
+          <ContentBlocks blocks={pageData.blocks} />
+        </div>
+
+        <div class="page-cta">
+          <a href={`${base}request-a-session/`} class="btn btn-glow">Request a Trance Session</a>
+        </div>
+
+        <nav class="sibling-nav" aria-label="More in Spirit Communication">
+          <span class="section-kicker center">Continue Exploring</span>
+          <div class="sibling-links">
+            {spiritPages.filter((p) => p.slug !== slug).map((p) => (
+              <a href={`${base}spirit-communication/${p.slug}/`} class="sibling-pill">
+                {pagesContent[`/spirit-communication/${p.slug}/`].title}
+              </a>
+            ))}
+            <a href={`${base}dr-peebles-thoughts-on-evil/`} class="sibling-pill">Dr. Peebles’ Thoughts on Evil</a>
+            <a href={`${base}dr-peebles-messages-free/`} class="sibling-pill">Free Messages</a>
+            <a href={`${base}recordings/`} class="sibling-pill">Audio Recordings</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+</Layout>
