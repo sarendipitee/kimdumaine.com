@@ -37,7 +37,7 @@ import { offerings } from "../data/offerings";
 
         <div class="type-grid">
           {offerings.map((o) => (
-            <OfferingCard icon={o.icon} title={o.title} copy={o.copy} />
+            <OfferingCard icon={o.icon} title={o.title} copy={o.copy} href={`${import.meta.env.BASE_URL}consultations/${o.slug}/`} />
           ))}
         </div>
 

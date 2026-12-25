@@ -15,16 +15,16 @@ import { offerings } from "../data/offerings";
     <div class="hero-veil" aria-hidden="true"></div>
 
     <div class="hero-content">
-      <p class="hero-kicker reveal">Psychic Medium&ensp;·&ensp;Spiritual Counselor&ensp;·&ensp;Trance Channel</p>
-      <h1 class="hero-name reveal">Kimberly <em>Dumaine</em></h1>
-      <div class="hero-rule reveal" aria-hidden="true"><span>✦</span></div>
-      <p class="hero-question reveal">“Are you ready to wake up and remember?”</p>
-      <p class="hero-sub reveal">
+      <p class="hero-kicker">Psychic Medium&ensp;·&ensp;Spiritual Counselor&ensp;·&ensp;Trance Channel</p>
+      <h1 class="hero-name">Kimberly <em>Dumaine</em></h1>
+      <div class="hero-rule" aria-hidden="true"><span>✦</span></div>
+      <p class="hero-question">“Are you ready to wake up and remember?”</p>
+      <p class="hero-sub">
         For over thirty years, Kim has bridged the seen and unseen worlds —
         offering insight, healing, and messages from spirit to guide you
         home to your own greatness.
       </p>
-      <div class="hero-actions reveal">
+      <div class="hero-actions">
         <a href="#offerings" class="btn btn-glow">Begin Your Journey</a>
         <a href="#peebles" class="btn btn-ghost">Explore Trance Sessions</a>
       </div>
@@ -59,7 +59,18 @@ import { offerings } from "../data/offerings";
         </div>
         <div class="welcome-aside reveal">
           <figure class="portrait-frame">
-            <Image src={portrait} alt="Kimberly Dumaine smiling outdoors" width={1600} height={2000} loading="lazy" />
+            <Image
+              src={portrait}
+              alt="Kimberly Dumaine smiling outdoors"
+              widths={[380, 560, 760]}
+              sizes="(max-width: 600px) 92vw, 380px"
+              width={760}
+              height={950}
+              format="webp"
+              quality={78}
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>
               <span class="portrait-name">Kimberly Dumaine</span>
               <span class="portrait-title">Trance&nbsp;Medium · Reiki&nbsp;Master · Hypnotherapist · Animal&nbsp;Communicator</span>
@@ -85,7 +96,7 @@ import { offerings } from "../data/offerings";
               icon={o.icon}
               title={o.title}
               copy={o.copy}
-              href={`${import.meta.env.BASE_URL}consultations/`}
+              href={`${import.meta.env.BASE_URL}consultations/${o.slug}/`}
               featured={i === 1}
               reveal
             />
@@ -123,8 +134,9 @@ import { offerings } from "../data/offerings";
             describe as unlike anything they have ever experienced.
           </p>
           <div class="peebles-links">
-            <a href={`${import.meta.env.BASE_URL}spirit-communication/`} class="text-link">About Dr. Peebles <span aria-hidden="true">→</span></a>
-            <a href={`${import.meta.env.BASE_URL}spirit-communication/`} class="text-link">Hear audio recordings <span aria-hidden="true">→</span></a>
+            <a href={`${import.meta.env.BASE_URL}spirit-communication/about-dr-peebles/`} class="text-link">About Dr. Peebles <span aria-hidden="true">→</span></a>
+            <a href={`${import.meta.env.BASE_URL}recordings/`} class="text-link">Audio recordings <span aria-hidden="true">→</span></a>
+            <a href={`${import.meta.env.BASE_URL}dr-peebles-messages-free/`} class="text-link">Free messages <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -162,8 +174,12 @@ import { offerings } from "../data/offerings";
             live group channeling sessions with Dr. Peebles — in Scottsdale and online.
           </p>
         </div>
-        <a href="#" class="btn btn-ghost">Go to Calendar</a>
+        <div class="events-cta">
+          <a href={`${import.meta.env.BASE_URL}calendar/`} class="btn btn-ghost">Go to Calendar</a>
+          <a href={`${import.meta.env.BASE_URL}calendar/mailing-list-sign-up/`} class="text-link">Join Mailing List <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>
+  <script src="../scripts/cosmos.js"></script>
 </Layout>
