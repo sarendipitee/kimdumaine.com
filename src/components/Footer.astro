@@ -1,5 +1,7 @@
 ---
+const base = import.meta.env.BASE_URL;
 ---
+
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
@@ -8,16 +10,22 @@
       <p>Psychic Medium · Spiritual Counselor · Metaphysical Teacher<br />Scottsdale, Arizona — serving clients worldwide</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="#top">Home</a>
-      <a href={`${import.meta.env.BASE_URL}about-kim/`}>About Kim</a>
-      <a href={`${import.meta.env.BASE_URL}consultations/`}>Consultations</a>
-      <a href={`${import.meta.env.BASE_URL}spirit-communication/`}>Spirit Communication</a>
-      <a href={`${import.meta.env.BASE_URL}faqs/`}>FAQs</a>
-      <a href={`${import.meta.env.BASE_URL}testimonials/`}>Testimonials</a>
+      <a href={`${base}about-kim/`}>About Kim</a>
+      <a href={`${base}consultations/`}>Consultations</a>
+      <a href={`${base}spirit-communication/`}>Spirit Communication</a>
+      <a href={`${base}recordings/`}>Audio Recordings</a>
+      <a href={`${base}dr-peebles-messages-free/`}>Free Messages</a>
+      <a href={`${base}join-us/`}>Weekly Subscription</a>
+      <a href={`${base}articles/`}>Articles</a>
+      <a href={`${base}calendar/`}>Calendar</a>
+      <a href={`${base}faqs/`}>FAQs</a>
+      <a href={`${base}testimonials/`}>Testimonials</a>
+      <a href={`${base}download-help/`}>Download Help</a>
+      <a href={`${base}terms-conditions/`}>Terms &amp; Conditions</a>
     </nav>
     <div class="footer-cta">
-      <a href={`${import.meta.env.BASE_URL}request-a-session/`} class="btn btn-glow">Request a Session</a>
+      <a href={`${base}request-a-session/`} class="btn btn-glow">Request a Session</a>
     </div>
   </div>
-  <p class="footer-fine">© 2026 Kimberly Dumaine · May love and light shine upon you always</p>
+  <p class="footer-fine">© 2026 Kimberly Dumaine · May love and light shine upon you always.</p>
 </footer>

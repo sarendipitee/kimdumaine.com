@@ -1,42 +1,65 @@
 ---
 const isHome = Astro.url.pathname === import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL;
 ---
-<header class={`site-nav${isHome ? " nav-animate" : ""}`} id="siteNav">
-  <a class="brand" href={import.meta.env.BASE_URL}>
+
+<header class={isHome ? "site-nav nav-animate" : "site-nav"} id="siteNav">
+  <a class="brand" href={base}>
     <span class="brand-mark" aria-hidden="true">✦</span>
     <span class="brand-name">Kimberly Dumaine</span>
   </a>
-  <nav aria-label="Primary">
+
+  <nav class="nav-links" aria-label="Primary">
     <ul class="nav-list">
-      <li><a href={`${import.meta.env.BASE_URL}about-kim/`} class="nav-link">About Kim</a></li>
       <li class="has-sub">
-        <a href={`${import.meta.env.BASE_URL}consultations/`} class="nav-link">Consultations <span class="caret" aria-hidden="true">▾</span></a>
+        <a href={`${base}about-kim/`} class="nav-link">About Kim <span class="chev" aria-hidden="true"></span></a>
         <ul class="sub-menu">
-          <li><a href={`${import.meta.env.BASE_URL}consultations/`}>Life Assessment Sessions</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}consultations/`}>Trance Session with Dr.&nbsp;Peebles</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}consultations/`}>Spiritual Counseling</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}consultations/`}>Career &amp; Business Counseling</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}consultations/`}>House &amp; Property Blessing / Energy Cleansing</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}consultations/`}>Animal Communication</a></li>
-          <li class="sub-cta"><a href={`${import.meta.env.BASE_URL}request-a-session/`}>Request a Private Session</a></li>
+          <li><a href={`${base}about-kim/`}>About Kim</a></li>
+          <li><a href={`${base}a-message-from-kim/`}>A Message From Kim</a></li>
+          <li><a href={`${base}testimonials/`}>Testimonials</a></li>
         </ul>
       </li>
       <li class="has-sub">
-        <a href={`${import.meta.env.BASE_URL}spirit-communication/`} class="nav-link">Spirit Communication <span class="caret" aria-hidden="true">▾</span></a>
+        <a href={`${base}consultations/`} class="nav-link">Consultations <span class="chev" aria-hidden="true"></span></a>
         <ul class="sub-menu">
-          <li><a href={`${import.meta.env.BASE_URL}spirit-communication/`}>About Dr.&nbsp;Peebles</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}spirit-communication/`}>Channeling Dr.&nbsp;Peebles</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}spirit-communication/`}>Philosophy of Living</a></li>
-          <li><a href={`${import.meta.env.BASE_URL}spirit-communication/`}>Trance Channeling Sessions</a></li>
-          <li class="sub-cta"><a href={`${import.meta.env.BASE_URL}request-a-session/`}>Request a Private Session</a></li>
+          <li><a href={`${base}consultations/life-assessment-sessions/`}>Life Assessment Sessions</a></li>
+          <li><a href={`${base}consultations/trance-session-with-dr-peebles-private-and-group/`}>Trance Session with Dr.&nbsp;Peebles</a></li>
+          <li><a href={`${base}consultations/spiritual-counseling/`}>Spiritual Counseling</a></li>
+          <li><a href={`${base}consultations/career-and-business-counseling/`}>Career &amp; Business Counseling</a></li>
+          <li><a href={`${base}consultations/house-and-property-blessingenergy-cleansing/`}>House &amp; Property Blessing / Energy Cleansing</a></li>
+          <li><a href={`${base}consultations/animal-communication/`}>Animal Communication</a></li>
+          <li class="sub-cta"><a href={`${base}request-a-session/`}>Request a Private Session</a></li>
         </ul>
       </li>
-      <li><a href={`${import.meta.env.BASE_URL}faqs/`} class="nav-link">FAQs</a></li>
-      <li><a href={`${import.meta.env.BASE_URL}testimonials/`} class="nav-link">Testimonials</a></li>
+      <li class="has-sub">
+        <a href={`${base}spirit-communication/`} class="nav-link">Spirit Communication <span class="chev" aria-hidden="true"></span></a>
+        <ul class="sub-menu">
+          <li><a href={`${base}spirit-communication/about-dr-peebles/`}>About Dr.&nbsp;Peebles</a></li>
+          <li><a href={`${base}spirit-communication/channeling-dr-peebles/`}>Channeling Dr.&nbsp;Peebles</a></li>
+          <li><a href={`${base}spirit-communication/philosophy-of-living/`}>Philosophy of Living</a></li>
+          <li><a href={`${base}spirit-communication/trance-channeling-sessions/`}>Trance Channeling Sessions</a></li>
+          <li><a href={`${base}dr-peebles-thoughts-on-evil/`}>Dr.&nbsp;Peebles’ Thoughts on Evil</a></li>
+          <li class="sub-cta"><a href={`${base}request-a-session/`}>Request a Private Session</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href={`${base}recordings/`} class="nav-link">Recordings <span class="chev" aria-hidden="true"></span></a>
+        <ul class="sub-menu">
+          <li><a href={`${base}recordings/`}>Audio Recordings Store</a></li>
+          <li><a href={`${base}dr-peebles-messages-free/`}>Free Messages from Dr.&nbsp;Peebles</a></li>
+          <li><a href={`${base}join-us/`}>Weekly Message Subscription</a></li>
+          <li><a href={`${base}download-help/`}>Download Help</a></li>
+          <li><a href={`${base}terms-conditions/`}>Terms &amp; Conditions</a></li>
+        </ul>
+      </li>
+      <li><a href={`${base}articles/`} class="nav-link">Articles</a></li>
+      <li><a href={`${base}calendar/`} class="nav-link">Calendar</a></li>
+      <li><a href={`${base}faqs/`} class="nav-link">FAQs</a></li>
     </ul>
+    <a href={`${base}request-a-session/`} class="nav-session-btn">Request a Session</a>
   </nav>
-  <a href={`${import.meta.env.BASE_URL}request-a-session/`} class="nav-session-btn">Request a Session</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </header>

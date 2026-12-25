@@ -1,0 +1,26 @@
+---
+import type { ContentBlock } from "../data/articles";
+
+interface Props {
+  blocks: ContentBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{blocks.map((block) => {
+  if (block.type === "heading") {
+    return <h2>{block.text}</h2>;
+  }
+  if (block.type === "quote") {
+    return <blockquote class="prose-quote">{block.text}</blockquote>;
+  }
+  if (block.type === "list" && block.items) {
+    return (
+      <ul class="prose-list">
+        {block.items.map((item) => <li>{item}</li>)}
+      </ul>
+    );
+  }
+  return <p>{block.text}</p>;
+})}
