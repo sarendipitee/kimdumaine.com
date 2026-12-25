@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import { articles } from "../../data/articles";
+import { getSiteImage } from "../../utils/images";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Articles & Thoughts — Kimberly Dumaine"
+  description="Articles and reflections on higher awareness, spiritual perspective, stress relief, creative power, and discovering your higher calling by Kimberly Dumaine."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-kicker center">Thoughts on Higher Awareness</span>
+      <h1>Articles &amp; <em>Reflections</em></h1>
+      <p>Spiritual perspectives on everyday life, personal empowerment, and discovering your higher calling.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="articles-grid">
+          {articles.map((article) => (
+            <a href={`${base}${article.slug}/`} class="article-card">
+              {article.images.length > 0 && (
+                <div class="article-card-media">
+                  <Image src={getSiteImage(article.images[0])} alt={article.title} format="webp" quality={78} loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="article-card-body">
+                <h2>{article.title}</h2>
+                <p>{article.excerpt}</p>
+                <span class="card-more">Read article <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="page-cta">
+          <a href={`${base}request-a-session/`} class="btn btn-glow">Request a Session</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
