@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { recordings } from "../data/recordings";
+import { getSiteImage } from "../utils/images";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Audio Recordings — Learning with Dr. Peebles — Kimberly Dumaine"
+  description="Browse 25 full-length channeled audio recordings from the Learning with Dr. Peebles series through trance medium Kimberly Dumaine."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-kicker center">Learning with Dr. Peebles</span>
+      <h1>Audio <em>Recordings</em></h1>
+      <p>
+        Hour-long channeled lectures and Q&amp;A sessions with Spirit Teacher Dr. James Martin Peebles
+        through trance medium Kimberly Dumaine.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose" style="margin-bottom: 44px;">
+          <p>
+            This popular series of channeled lectures can now be yours. Expand your spiritual knowledge,
+            learn powerful principles, and embrace the master within you with the wise and witty teachings
+            of Spirit Teacher Dr. James Martin Peebles (through Trance Medium, Kim Dumaine). Each session
+            offers an intriguing perspective on living a full and meaningful life. Recordings are about an
+            hour long and packed with wisdom and insight.
+          </p>
+          <div class="inline-links-row">
+            <a href="https://www.youtube.com/watch?v=BMxksDVDJlY" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Watch Sample on YouTube: Preparing for the Planetary Shift
+            </a>
+            <a href={`${base}dr-peebles-messages-free/`} class="btn btn-ghost">
+              Listen to 64 Free Messages
+            </a>
+          </div>
+        </div>
+
+        <div class="recordings-grid">
+          {recordings.map((rec) => (
+            <article class="recording-card">
+              {rec.image && (
+                <div class="recording-thumb">
+                  <Image src={getSiteImage(rec.image)} alt={rec.title} format="webp" quality={78} loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="recording-body">
+                <h2>{rec.title}</h2>
+                <p>{rec.description}</p>
+                <div class="recording-footer">
+                  <span class="recording-price">${rec.price}</span>
+                  <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick" />
+                    <input type="hidden" name="business" value="kim@kimdumaine.com" />
+                    <input type="hidden" name="item_name" value={`Audio Recording: ${rec.title}`} />
+                    <input type="hidden" name="amount" value={rec.price} />
+                    <input type="hidden" name="currency_code" value="USD" />
+                    <button type="submit" class="btn btn-glow btn-sm">Purchase MP3</button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="prose" style="margin-top: 56px; text-align: center;">
+          <p>
+            Need help with your download? See our <a href={`${base}download-help/`} class="inline-link">Download Help</a> guide
+            or review our <a href={`${base}terms-conditions/`} class="inline-link">Terms &amp; Conditions</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

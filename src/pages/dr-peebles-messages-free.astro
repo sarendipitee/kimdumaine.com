@@ -1,0 +1,90 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { freeMessages } from "../data/freeMessages";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Free Messages from Dr. Peebles — Kimberly Dumaine"
+  description="Listen to over 60 free channeled audio messages and excerpts from Dr. James Martin Peebles through trance medium Kimberly Dumaine."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-kicker center">Complimentary Audio Archive</span>
+      <h1>Free Messages from <em>Dr. Peebles</em></h1>
+      <p>
+        Short messages and excerpts from trance sessions with Dr. Peebles — free to listen to and share.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-content">
+      <div class="container">
+        <div class="prose" style="margin-bottom: 36px; text-align: center;">
+          <p>
+            The following are short messages and excerpts from trance sessions with Dr. Peebles. They offer
+            a glimpse of his wisdom on a variety of topics. Please share these links freely. Full hour-long
+            sessions are available on the <a href={`${base}recordings/`} class="inline-link">Audio Recordings</a> page.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <label for="messageSearch" class="sr-only">Filter free messages</label>
+          <input
+            type="search"
+            id="messageSearch"
+            class="filter-input"
+            placeholder={`Search all ${freeMessages.length} free messages by topic or keyword…`}
+            autocomplete="off"
+          />
+          <span class="filter-count" id="messageCount">{freeMessages.length} messages</span>
+        </div>
+
+        <div class="messages-list" id="messagesList">
+          {freeMessages.map((msg) => (
+            <article class="message-card" data-search={`${msg.title} ${msg.description} ${msg.date}`.toLowerCase()}>
+              <div class="message-card-head">
+                <h2>{msg.title}</h2>
+                {msg.date && <span class="message-date">{msg.date}</span>}
+              </div>
+              {msg.description && <p class="message-desc">{msg.description}</p>}
+              <div class="message-audio-row">
+                <audio controls preload="none" src={msg.audioUrl}>
+                  <a href={msg.audioUrl} target="_blank" rel="noopener noreferrer">Download MP3</a>
+                </audio>
+                <a href={msg.audioUrl} target="_blank" rel="noopener noreferrer" class="audio-download-link" title="Open or download MP3">
+                  MP3 ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="page-cta">
+          <a href={`${base}recordings/`} class="btn btn-glow">Explore Full-Length Recordings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('messageSearch');
+    const count = document.getElementById('messageCount');
+    const cards = Array.from(document.querySelectorAll('#messagesList .message-card'));
+    if (!input || !count) return;
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const match = !q || (card.dataset.search || '').includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      }
+      count.textContent = `${visible} ${visible === 1 ? 'message' : 'messages'}`;
+    });
+  })();
+</script>
