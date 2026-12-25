@@ -8,55 +8,13 @@
 (() => {
 	"use strict";
 
-	const reduceMotion = window.matchMedia(
-		"(prefers-reduced-motion: reduce)",
-	).matches;
-
-	/* ─────────── nav: scrolled state + mobile toggle ─────────── */
-
-	const nav = document.getElementById("siteNav");
-	const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
-	window.addEventListener("scroll", onScroll, { passive: true });
-	onScroll();
-
-	const toggle = document.getElementById("navToggle");
-	toggle.addEventListener("click", () => {
-		const open = nav.classList.toggle("open");
-		toggle.setAttribute("aria-expanded", String(open));
-	});
-	// close mobile menu when a link is chosen
-	nav.querySelectorAll("nav a").forEach((a) =>
-		a.addEventListener("click", () => {
-			nav.classList.remove("open");
-			toggle.setAttribute("aria-expanded", "false");
-		}),
-	);
-
-	/* ─────────── scroll-reveal ─────────── */
-
-	const revealEls = document.querySelectorAll(".reveal");
-	if (reduceMotion || !("IntersectionObserver" in window)) {
-		revealEls.forEach((el) => el.classList.add("in"));
-	} else {
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const e of entries) {
-					if (e.isIntersecting) {
-						e.target.classList.add("in");
-						io.unobserve(e.target);
-					}
-				}
-			},
-			{ threshold: 0.12 },
-		);
-		revealEls.forEach((el) => io.observe(el));
-	}
-
-	/* ═══════════════ COSMOS CANVAS ═══════════════ */
-
 	const canvas = document.getElementById("cosmos");
 	if (!canvas) return;
 	const ctx = canvas.getContext("2d");
+
+	const reduceMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
 
 	let W = 0,
 		H = 0,
@@ -616,44 +574,63 @@
 
 	let last = 0;
 	let heroVisible = true;
+	let rafId = 0;
 
 	function frame(now) {
+		rafId = 0;
+		if (!heroVisible || document.hidden) return;
 		const t = now / 1000;
 		const dt = Math.min((now - last) / 1000 || 0.016, 0.05);
 		last = now;
 
-		if (heroVisible) {
-			ctx.clearRect(0, 0, W, H);
-			drawNebula(t);
-			drawWaves(t);
-			drawStars(t);
-			drawMotes(t, dt);
-			drawShooting(t, dt);
-			updateCursor();
-		}
-		requestAnimationFrame(frame);
+		ctx.clearRect(0, 0, W, H);
+		drawNebula(t);
+		drawWaves(t);
+		drawStars(t);
+		drawMotes(t, dt);
+		drawShooting(t, dt);
+		updateCursor();
+
+		rafId = requestAnimationFrame(frame);
 	}
 
-	/* pause rendering when the hero has scrolled away — battery kindness */
+	function syncLoop() {
+		if (reduceMotion) return;
+		if (heroVisible && !document.hidden) {
+			if (!rafId) {
+				last = performance.now();
+				rafId = requestAnimationFrame(frame);
+			}
+		} else if (rafId) {
+			cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+	}
+
+	/* pause rendering when the hero has scrolled away or tab is hidden */
 	if ("IntersectionObserver" in window) {
 		new IntersectionObserver(
 			([e]) => {
 				heroVisible = e.isIntersecting;
+				syncLoop();
 			},
 			{ threshold: 0 },
 		).observe(canvas);
 	}
+	document.addEventListener("visibilitychange", syncLoop);
 
 	window.addEventListener("resize", resize);
-	resize();
 
-	if (reduceMotion) {
-		// single serene static frame: nebula + stars, no animation loop
-		ctx.clearRect(0, 0, W, H);
-		drawNebula(0);
-		drawWaves(0);
-		drawStars(0);
-	} else {
-		requestAnimationFrame(frame);
-	}
+	requestAnimationFrame(() => {
+		resize();
+		if (reduceMotion) {
+			// single serene static frame: nebula + stars, no animation loop
+			ctx.clearRect(0, 0, W, H);
+			drawNebula(0);
+			drawWaves(0);
+			drawStars(0);
+		} else {
+			syncLoop();
+		}
+	});
 })();
